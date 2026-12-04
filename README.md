@@ -1,78 +1,29 @@
-# React + TypeScript + Vite
+# EquiPulse — Stock Recommendation Platform Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite frontend integrated with `stock-recommendation-backend`.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `src/core/api/`: Axios instance (`httpClient.ts`) with JWT Bearer request interceptor, single-flight 401 refresh-token rotation response interceptor, and normalized `ApiError` / `ApiResponse<T>` / `PageResponse<T>` types.
+- `src/core/auth/`: Persistent `authStorage` with cross-tab synchronization and `AuthProvider` (`login`, `logout`, silent token refresh on startup, role checks).
+- `src/app/router/`: `AppRouter`, `ProtectedRoute` (authentication + optional `requiredRoles`), and `GuestRoute`.
+- `src/features/auth/`: Login (`/login`) and Signup (`/signup` — client-validated form; notes that backend registration is not yet exposed).
+- `src/features/stocks/`: Paginated stock discovery, search, exchange/sector filtering, sorting, stock detail view with quote & metadata, and quick watchlist tracking.
+- `src/features/recommendations/`: Protected personalized recommendations (`GET /api/v1/recommendations?topN=5`) enriched with stock master metadata and direct watchlist actions.
+- `src/features/watchlists/`: Protected master-detail watchlist manager (`GET/POST /api/v1/watchlists`, `GET /api/v1/watchlists/{id}`, `POST/DELETE /api/v1/watchlists/{id}/stocks/{stockId}`).
+- `src/features/activity/`: Automatic telemetry (`STOCK_VIEWED`, `STOCK_SEARCHED`) and protected session telemetry console (`POST /api/v1/activities` with UUID `eventId` idempotency).
 
-## React Compiler
+## Local Development
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+1. Start the Spring Boot backend on `http://localhost:8080`.
+2. Copy `.env.example` to `.env` if you need to customize `VITE_API_BASE_URL` (defaults to `/api/v1` via Vite's dev proxy in `vite.config.ts`).
+3. Run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+4. Verify lint, type-check, and production build:
+   ```bash
+   npm run lint
+   npm run build
+   ```
