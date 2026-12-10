@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
   Bookmark,
+  Bot,
   LineChart,
   LogIn,
   LogOut,
@@ -16,6 +17,7 @@ import {
 import { useToast } from '@/app/providers/useToast';
 import { useAuth } from '@/core/auth/useAuth';
 import { activitySessionLedger } from '@/features/activity/hooks/useActivityTracker';
+import { FloatingChatWidget } from '@/features/chat/components/FloatingChatWidget';
 import { Badge } from '@/shared/components/Badge';
 
 export function AppShell() {
@@ -49,6 +51,7 @@ export function AppShell() {
     },
     { to: '/watchlists', label: 'Watchlists', icon: Bookmark, protected: true },
     { to: '/activity', label: 'Activity', icon: Activity, protected: true },
+    { to: '/chat', label: 'AI Assistant', icon: Bot, protected: true },
   ];
 
   const isAdmin = roles.includes('ROLE_ADMIN');
@@ -190,6 +193,7 @@ export function AppShell() {
       <main className="app-main">
         <Outlet />
       </main>
+      <FloatingChatWidget />
     </div>
   );
 }

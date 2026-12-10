@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ToastProvider } from '@/app/providers/ToastProvider';
 import { isApiError } from '@/core/api/types';
 import { AuthProvider } from '@/core/auth/AuthProvider';
+import { ChatProvider } from '@/features/chat/context/ChatProvider';
 
 const createQueryClient = () =>
   new QueryClient({
@@ -31,7 +32,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <AuthProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ChatProvider>
+            <ToastProvider>{children}</ToastProvider>
+          </ChatProvider>
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>

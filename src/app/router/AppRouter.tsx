@@ -5,6 +5,7 @@ import { ProtectedRoute } from '@/app/router/ProtectedRoute';
 import { ActivityPage } from '@/features/activity/pages/ActivityPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { SignupPage } from '@/features/auth/pages/SignupPage';
+import { ChatPage } from '@/features/chat/pages/ChatPage';
 import { RecommendationsPage } from '@/features/recommendations/pages/RecommendationsPage';
 import { StockDetailPage } from '@/features/stocks/pages/StockDetailPage';
 import { StocksPage } from '@/features/stocks/pages/StocksPage';
@@ -57,6 +58,14 @@ export function AppRouter() {
           element={
             <ProtectedRoute>
               <ActivityPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/chat"
+          element={
+            <ProtectedRoute>
+              <ChatPage />
             </ProtectedRoute>
           }
         />

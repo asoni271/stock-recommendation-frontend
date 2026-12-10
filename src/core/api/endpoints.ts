@@ -29,4 +29,9 @@ export const API_ENDPOINTS = {
   RECOMMENDATIONS: {
     LIST: '/recommendations',
   },
+  CHAT: {
+    SEND: '/chat',
+    CONVERSATION: (conversationId: string) =>
+      `/chat/conversations/${encodeURIComponent(conversationId)}`,
+  },
 } as const;
